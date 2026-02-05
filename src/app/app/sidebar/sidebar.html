@@ -1,0 +1,81 @@
+<aside class="sidebar" [class.collapsed]="isCollapsed">
+  <!-- Sidebar Header -->
+  <div class="sidebar-header">
+    <button class="new-chat-btn" (click)="onNewChat()" [attr.aria-label]="'Start new chat'">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M5 12h14"/>
+      </svg>
+      <span class="btn-text">New Chat</span>
+    </button>
+    
+    <button class="collapse-btn" (click)="toggleSidebar()" [attr.aria-label]="isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path *ngIf="!isCollapsed" d="M15 18l-6-6 6-6"/>
+        <path *ngIf="isCollapsed" d="M9 18l6-6-6-6"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Chat History -->
+  <div class="chat-history">
+    <div class="history-section">
+      <h3 class="section-title" *ngIf="!isCollapsed">Recent</h3>
+      
+      <div class="chat-list">
+        <div 
+          *ngFor="let chat of chatHistory; trackBy: trackByChatId"
+          class="chat-item"
+          [class.active]="selectedChatId === chat.id"
+          [class.hovered]="hoveredChatId === chat.id"
+          (click)="onSelectChat(chat.id)"
+          (mouseenter)="hoveredChatId = chat.id"
+          (mouseleave)="hoveredChatId = null"
+        >
+          <div class="chat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          
+          <div class="chat-content" *ngIf="!isCollapsed">
+            <div class="chat-title">{{ chat.title }}</div>
+            <div class="chat-meta">{{ getRelativeTime(chat.timestamp) }}</div>
+          </div>
+
+          <button 
+            class="delete-btn" 
+            (click)="onDeleteChat($event, chat.id)"
+            *ngIf="!isCollapsed && hoveredChatId === chat.id"
+            [attr.aria-label]="'Delete chat'"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sidebar Footer -->
+  <div class="sidebar-footer" *ngIf="!isCollapsed">
+    <div class="user-profile">
+      <div class="avatar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </div>
+      <div class="user-info">
+        <div class="user-name">User Account</div>
+        <div class="user-plan">Pro Plan</div>
+      </div>
+      <button class="settings-btn" [attr.aria-label]="'Settings'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 1v6m0 6v6M4.22 4.22l4.24 4.24m5.08 5.08l4.24 4.24M1 12h6m6 0h6M4.22 19.78l4.24-4.24m5.08-5.08l4.24-4.24"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</aside>
